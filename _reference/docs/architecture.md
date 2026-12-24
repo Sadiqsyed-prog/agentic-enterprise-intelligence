@@ -1,7 +1,6 @@
 # System Architecture & Data Flow
 
-> **Project**: Agentic Enterprise Intelligence System Using Hybrid Retrieval-Augmented Generation and Large Language Models  
-> **Academic Context**: Aditya College of Engineering — Dept. of CSE — AY 2026–27 — Batch CS20
+> **Project**: Agentic Enterprise Intelligence System Using Hybrid Retrieval-Augmented Generation and Large Language Models
 
 ---
 

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexCloud Intelligence — Hyperframes Interactive Demo</title>
+  <style>
+    :root {
+      --bg: #0b111d;
+      --ink: #f4f8ff;
+      --muted: #9db0cc;
+      --accent: #38bdf8;
+      --cobalt: #2452d6;
+      --glass: rgba(255, 255, 255, 0.06);
+      --rim: rgba(255, 255, 255, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+    .stage { position: relative; width: 100vw; height: 100vh; background: radial-gradient(65rem 40rem at 18% 16%, rgba(36, 82, 214, 0.32), transparent 60%), radial-gradient(55rem 36rem at 85% 82%, rgba(56, 189, 248, 0.24), transparent 60%), #090e1a; }
+    .frame { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4.5vh 6vw; opacity: 0; transform: translateY(22px) scale(0.985); pointer-events: none; transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .frame.active { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .eyebrow { font-family: Consolas, monospace; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); padding: 8px 18px; border-radius: 999px; margin-bottom: 24px; }
+    h1 { font-size: clamp(2.6rem, 6.2vw, 5.6rem); line-height: 1.05; letter-spacing: -0.03em; text-align: center; font-weight: 800; }
+    h1 span { color: var(--accent); }
+    .sub { margin-top: 18px; font-size: clamp(1rem, 1.8vw, 1.5rem); color: var(--muted); text-align: center; max-width: 900px; }
+    .stats { display: flex; gap: 22px; margin-top: 40px; flex-wrap: wrap; justify-content: center; }
+    .stat { background: var(--glass); border: 1px solid var(--rim); border-radius: 22px; padding: 20px 30px; min-width: 210px; text-align: center; backdrop-filter: blur(18px); }
+    .stat strong { display: block; font-size: 2.3rem; font-weight: 800; }
+    .stat span { font-size: 0.9rem; color: var(--accent); }
+    .bezel { width: min(1240px, 88vw); border-radius: 24px; padding: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55); }
+    .bezel img { display: block; width: 100%; border-radius: 16px; max-height: 67vh; object-fit: cover; object-position: top; }
+    .caption { margin-top: 20px; text-align: center; }
+    .caption strong { color: var(--ink); font-size: 1.25rem; }
+    .caption p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .nodes { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 18px; margin-top: 34px; width: min(1040px, 88vw); }
+    .node { background: var(--glass); border: 1px solid var(--rim); border-radius: 18px; padding: 20px; backdrop-filter: blur(16px); }
+    .node small { color: var(--accent); font-family: Consolas, monospace; font-size: 12px; display: block; margin-bottom: 6px; }
+    .node b { font-family: Consolas, monospace; font-size: 1.05rem; }
+    .node p { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+    .controls { position: fixed; bottom: 20px; right: 24px; display: flex; gap: 10px; z-index: 20; }
+    .controls button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--ink); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-family: Consolas, monospace; font-size: 12px; }
+    .progress { position: fixed; bottom: 0; left: 0; height: 5px; background: var(--accent); transition: width 300ms linear; z-index: 20; }
+    .counter { position: fixed; bottom: 26px; left: 24px; font-family: Consolas, monospace; font-size: 12px; color: var(--muted); z-index: 20; }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- frame:1 duration:3800 transition:fade -->
+    <section class="frame active">
+      <div class="eyebrow">Enterprise AI Platform · Hybrid RAG &amp; Safe NL-to-SQL</div>
+      <h1>Enterprise AI That<br /><span>Never Guesses.</span></h1>
+      <p class="sub">Agentic Enterprise Intelligence System — Hybrid RAG, Safe NL-to-SQL Analytics &amp; LangGraph Orchestration</p>
+      <div class="stats">
+        <div class="stat"><strong>14 / 14</strong><span>Eval Benchmark</span></div>
+        <div class="stat"><strong>100%</strong><span>Citation Grounding</span></div>
+        <div class="stat"><strong>0</strong><span>SQL Policy Leaks</span></div>
+      </div>
+    </section>
+
+    <!-- frame:2 duration:3800 transition:slide -->
+    <section class="frame">
+      <div class="eyebrow">Deterministic Orchestration</div>
+      <h1>LangGraph <span>StateGraph</span></h1>
+      <div class="nodes">
+        <div class="node"><small>STEP 01</small><b>intent_planner</b><p>Blocks DML/injection &amp; selects query mode</p></div>
+        <div class="node"><small>STEP 02</small><b>doc_retriever</b><p>Dense vector + BM25 + weighted RRF</p></div>
+        <div class="node"><small>STEP 03</small><b>analytics_sql_agent</b><p>sqlglot AST gate on read-only DB</p></div>
+        <div class="node"><small>STEP 04</small><b>answer_synthesizer</b><p>Gemini Cloud · Local Ollama · Offline</p></div>
+        <div class="node"><small>STEP 05</small><b>citation_validator</b><p>Strips unverified [C*] / [SQL*] tags</p></div>
+        <div class="node"><small>STEP 06</small><b>report_formatter</b><p>Chart specs + PDF &amp; CSV exports</p></div>
+      </div>
+    </section>
+
+    <!-- frame:3 duration:3600 transition:fade -->
+    <section class="frame">
+      <div class="bezel"><img src="./02_overview_cobalt.png" alt="Overview Porcelain Cobalt" /></div>
+      <div class="caption"><strong>01 / Executive Overview — Porcelain Cobalt</strong><p>FY2021–FY2026 KPIs, stock-style revenue trajectory, quick-ask bar &amp; recent files</p></div>
+    </section>
+
+    <!-- frame:4 duration:3600 transition:fade -->
+    <section class="frame">
+      <div class="bezel"><img src="./04_overview_obsidian.png" alt="Overview Titanium Dark" /></div>
+      <div class="caption"><strong>02 / Titanium Dark — 5 Live Glass + Neumorphic Themes</strong><p>Instant theme switching with Porcelain Cobalt, Titanium Dark, Mineral Sage, Limestone Clay &amp; Platinum Indigo</p></div>
+    </section>
+
+    <!-- frame:5 duration:3600 transition:fade -->
+    <section class="frame">
+      <div class="bezel"><img src="./05_dashboard_analytics.png" alt="BI Dashboard 6Y" /></div>
+      <div class="caption"><strong>03 / Multi-Year BI Dashboard</strong><p>1Y | 3Y | All | Yearly horizons, interactive drill-down bars, SQL Explorer &amp; Data Sources</p></div>
+    </section>
+
+    <!-- frame:6 duration:3600 transition:fade -->
+    <section class="frame">
+      <div class="bezel"><img src="./06_documents.png" alt="Document Vault" /></div>
+      <div class="caption"><strong>04 / Document Vault &amp; Provenance Preview</strong><p>PDF, DOCX, XLSX, CSV, MD &amp; TXT parsing with SHA-256 hashes and exact page/sheet/row chunks</p></div>
+    </section>
+
+    <!-- frame:7 duration:4000 transition:fade -->
+    <section class="frame">
+      <div class="bezel"><img src="./07_ask_ai_grounded.png" alt="Ask AI Cross-Check Panel" /></div>
+      <div class="caption"><strong>05 / Ask AI + Cross-Check Panel</strong><p>Clickable [C1] &amp; [SQL1] provenance excerpts, read-only SQL query &amp; downloadable PDF/CSV reports</p></div>
+    </section>
+
+    <!-- frame:8 duration:3600 transition:fade -->
+    <section class="frame">
+      <div class="bezel"><img src="./09_governance_audit.png" alt="Governance Audit Ledger" /></div>
+      <div class="caption"><strong>06 / RBAC Governance &amp; Security Audit Ledger</strong><p>Argon2id + JWT auth, role control &amp; live sql.refused attack logging</p></div>
+    </section>
+
+    <!-- frame:9 duration:4000 transition:fade -->
+    <section class="frame">
+      <div class="eyebrow">Open Source · Verified End-to-End</div>
+      <h1>Built for <span>Real Enterprise Data.</span></h1>
+      <div class="stats">
+        <div class="stat"><strong>28 / 28</strong><span>Pytest Tests</span></div>
+        <div class="stat"><strong>4 / 4</strong><span>Vitest UI Tests</span></div>
+        <div class="stat"><strong>14 / 14</strong><span>Eval Harness</span></div>
+        <div class="stat"><strong>0</strong><span>Mypy / Ruff Issues</span></div>
+      </div>
+      <p class="sub">github.com/Sadiqsyed-prog/agentic-enterprise-intelligence</p>
+    </section>
+  </div>
+
+  <div class="counter" id="counter">1 / 9</div>
+  <div class="controls">
+    <button id="prev">← Prev</button>
+    <button id="toggle">Pause</button>
+    <button id="next">Next →</button>
+  </div>
+  <div class="progress" id="progress"></div>
+
+  <script>
+    const frames = Array.from(document.querySelectorAll(".frame"));
+    const durations = [3800, 3800, 3600, 3600, 3600, 3600, 4000, 3600, 4000];
+    let idx = 0, playing = true, timer = null;
+    const progress = document.getElementById("progress");
+    const counter = document.getElementById("counter");
+    const toggle = document.getElementById("toggle");
+
+    function show(n) {
+      idx = (n + frames.length) % frames.length;
+      frames.forEach((f, i) => f.classList.toggle("active", i === idx));
+      counter.textContent = `${idx + 1} / ${frames.length}`;
+      progress.style.width = `${((idx + 1) / frames.length) * 100}%`;
+      if (timer) clearTimeout(timer);
+      if (playing) timer = setTimeout(() => show(idx + 1), durations[idx]);
+    }
+    document.getElementById("prev").onclick = () => show(idx - 1);
+    document.getElementById("next").onclick = () => show(idx + 1);
+    toggle.onclick = () => { playing = !playing; toggle.textContent = playing ? "Pause" : "Play"; if (playing) show(idx); else if (timer) clearTimeout(timer); };
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === " ") { e.preventDefault(); toggle.click(); }
+    });
+    show(0);
+  </script>
+  <!-- HYPERFRAMES_META: {"fps":30,"width":1920,"height":1080,"frames":[{"id":1,"duration":3800,"transition":"fade","sceneSummary":"Keynote hook with verified headline KPIs"},{"id":2,"duration":3800,"transition":"slide","sceneSummary":"LangGraph 6-node deterministic architecture"},{"id":3,"duration":3600,"transition":"fade","sceneSummary":"Executive Overview in Porcelain Cobalt"},{"id":4,"duration":3600,"transition":"fade","sceneSummary":"Overview in Titanium Dark"},{"id":5,"duration":3600,"transition":"fade","sceneSummary":"6Y BI Dashboard with drilldowns"},{"id":6,"duration":3600,"transition":"fade","sceneSummary":"Document Vault and chunk provenance"},{"id":7,"duration":4000,"transition":"fade","sceneSummary":"Ask AI with Cross-Check citation panel"},{"id":8,"duration":3600,"transition":"fade","sceneSummary":"RBAC Governance and SQL refusal audit ledger"},{"id":9,"duration":4000,"transition":"fade","sceneSummary":"Finale metrics and repository CTA"}]} -->
+</body>
+</html>

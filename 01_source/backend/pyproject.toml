@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agentic-enterprise-intelligence"
 version = "0.1.0"
-description = "Agentic Enterprise Intelligence System Using Hybrid RAG and LLMs (Aditya College of Engineering, CSE Batch CS20)"
+description = "Agentic Enterprise Intelligence System Using Hybrid RAG and LLMs"
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.115.0,<1.0",

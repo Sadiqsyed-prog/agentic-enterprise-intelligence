@@ -37,6 +37,10 @@ build/
 _archive/runs/*
 !_archive/_index.md
 
+# Local Presentation Context Documents (kept locally only, never pushed to GitHub)
+_reference/docs/PPT_MASTER_CONTEXT_MOBILE.md
+_reference/docs/PPT_MASTER_CONTEXT_AEI_CS20.docx
+
 # OS / IDE
 .DS_Store
 Thumbs.db

@@ -1,4 +1,4 @@
-# Academic Demo Walkthrough (Batch CS20 Presentation Guide)
+# Demo Walkthrough & Presentation Guide
 
 > All data shown in this walkthrough is **synthetic demonstration data** (*ApexCloud & RetailOps FY2025–FY2026*).
 

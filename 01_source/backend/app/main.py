@@ -37,8 +37,7 @@ def create_app() -> FastAPI:
         title=settings.app_name,
         version="0.1.0",
         description=(
-            "Enterprise Hybrid RAG, Safe NL-to-SQL Analytics, and LangGraph Orchestration Platform "
-            "(Aditya College of Engineering, CSE Batch CS20)"
+            "Enterprise Hybrid RAG, Safe NL-to-SQL Analytics, and LangGraph Orchestration Platform"
         ),
         lifespan=lifespan,
     )
