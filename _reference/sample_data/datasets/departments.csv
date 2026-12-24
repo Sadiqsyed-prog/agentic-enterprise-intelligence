@@ -1,0 +1,5 @@
+dept_id,name,budget_usd,headcount,location
+1,Enterprise Cloud Sales,420000,18,Bengaluru
+2,APAC Growth & Channels,310000,12,Hyderabad
+3,Customer Success & Support,245000,15,Pune
+4,Analytics & Platform Engineering,380000,14,Chennai

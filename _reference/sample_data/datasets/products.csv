@@ -1,0 +1,6 @@
+product_id,sku,name,category,unit_price_usd,unit_cost_usd,active
+1,AC-PRO-100,ApexCore Enterprise Suite,Cloud Platform,12000,3600,1
+2,AC-RAG-200,HybridRAG Knowledge Engine,AI Analytics,18500,5200,1
+3,AC-SQL-300,SafeQuery Governance Pack,Security & Governance,9500,2100,1
+4,AC-SLA-400,24x7 Priority SLA Add-on,Support Services,4800,1400,1
+5,AC-LEG-050,Legacy Batch Connector,Connectors,3200,1200,0

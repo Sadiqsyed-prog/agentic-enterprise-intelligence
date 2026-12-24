@@ -1,0 +1,9 @@
+customer_id,company_name,segment,region,industry,annual_contract_value
+1,Meridian FinTech Ltd,Enterprise,APAC,Financial Services,96000
+2,Kaveri Logistics Corp,Mid-Market,APAC,Supply Chain,54000
+3,Northstar Health Systems,Enterprise,North America,Healthcare,112000
+4,Boreal Retail Group,Enterprise,Europe,Retail,88000
+5,Deccan Manufacturing Co,Mid-Market,APAC,Manufacturing,48000
+6,Solstice Energy Partners,Enterprise,North America,Energy,105000
+7,Vindhya Telecom Grid,Enterprise,APAC,Telecommunications,91000
+8,Rhine Precision GmbH,Mid-Market,Europe,Industrial Tech,62000

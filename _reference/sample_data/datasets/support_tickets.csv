@@ -1,0 +1,35 @@
+ticket_id,created_date,customer_id,category,priority,resolution_hours,sla_met,satisfaction_score
+4901,2021-02-11,3,SSO & Auth,P2-High,9.5,1,4.4
+4902,2021-05-18,1,API Latency,P1-Critical,3.8,1,4.7
+4903,2021-08-22,4,Connector Setup,P3-Medium,24.0,1,4.2
+4904,2021-11-10,6,Billing Sync,P2-High,13.5,0,3.1
+4905,2022-02-14,7,SSO & Auth,P1-Critical,6.2,0,2.7
+4906,2022-05-27,4,Connector Setup,P2-High,14.8,0,3.0
+4907,2022-08-19,2,API Latency,P3-Medium,38.0,0,2.9
+4908,2022-11-05,5,Billing Sync,P3-Medium,28.0,1,4.0
+4909,2023-01-28,1,SQL Guardrails,P2-High,8.2,1,4.6
+4910,2023-04-19,3,SSO & Auth,P1-Critical,3.4,1,4.8
+4911,2023-07-23,8,Report Export,P3-Medium,21.0,1,4.3
+4912,2023-10-16,6,API Latency,P2-High,11.4,1,4.4
+4913,2024-02-08,7,Vector Indexing,P1-Critical,3.1,1,4.9
+4914,2024-05-14,1,SQL Guardrails,P2-High,7.8,1,4.7
+4915,2024-08-09,4,Vector Indexing,P1-Critical,5.1,0,3.1
+4916,2024-11-21,2,Report Export,P3-Medium,19.5,1,4.5
+5001,2025-02-05,1,SSO & Auth,P2-High,6.5,1,4.8
+5002,2025-03-19,3,Vector Indexing,P1-Critical,3.2,1,4.9
+5003,2025-04-28,4,SQL Guardrails,P3-Medium,18.0,1,4.5
+5004,2025-06-15,6,Vector Indexing,P1-Critical,5.8,0,2.8
+5005,2025-07-22,2,Report Export,P3-Medium,26.0,1,4.4
+5006,2025-08-30,7,API Latency,P2-High,10.5,1,4.3
+5007,2025-09-10,3,Billing Sync,P2-High,16.4,0,2.9
+5008,2025-10-18,5,Connector Setup,P3-Medium,31.0,1,4.1
+5009,2025-11-24,1,API Latency,P1-Critical,2.9,1,5.0
+5010,2025-12-09,4,Report Export,P3-Medium,22.5,1,4.6
+5011,2026-01-19,7,Vector Indexing,P1-Critical,3.6,1,4.7
+5012,2026-02-04,6,SQL Guardrails,P2-High,9.4,1,4.5
+5013,2026-02-18,8,SSO & Auth,P2-High,14.2,0,3.2
+5014,2026-03-01,2,API Latency,P3-Medium,19.0,1,4.6
+5015,2026-04-22,1,Vector Indexing,P1-Critical,2.8,1,4.9
+5016,2026-06-14,4,SQL Guardrails,P2-High,8.6,1,4.6
+5017,2026-08-11,7,API Latency,P2-High,9.8,1,4.5
+5018,2026-10-19,3,Vector Indexing,P1-Critical,3.0,1,5.0

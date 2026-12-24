@@ -1,0 +1,64 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: aei-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aei_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-aei_app_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-aei_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - aei_pgdata:/var/lib/postgresql/data
+      - ./01_source/migrations/init_pgvector.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aei_app} -d ${POSTGRES_DB:-aei_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: 03_deploy/docker/backend.Dockerfile
+    container_name: aei-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aei_app}:${POSTGRES_PASSWORD:-aei_app_pass}@db:5432/${POSTGRES_DB:-aei_db}
+      ANALYTICS_DATABASE_URL: postgresql+psycopg://aei_readonly:aei_ro_pass@db:5432/${POSTGRES_DB:-aei_db}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-docker-secret-key-at-least-32-chars}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173,http://localhost:8080
+      LLM_PROVIDER: ${LLM_PROVIDER:-deterministic_offline}
+      LLM_MODEL: ${LLM_MODEL:-gemini-3.5-flash-lite}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-https://api.openai.com/v1}
+      OPENAI_COMPAT_MODEL: ${OPENAI_COMPAT_MODEL:-gpt-4o-mini}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-local_hash}
+      RERANKER_PROVIDER: ${RERANKER_PROVIDER:-lexical_cross}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    ports:
+      - "8000:8000"
+    volumes:
+      - aei_uploads:/app/01_source/backend/storage/uploads
+
+  frontend:
+    build:
+      context: .
+      dockerfile: 03_deploy/docker/frontend.Dockerfile
+    container_name: aei-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  aei_pgdata:
+  aei_uploads:
