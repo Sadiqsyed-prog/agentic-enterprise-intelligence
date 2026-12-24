@@ -124,6 +124,9 @@ class Settings(BaseSettings):
     eval_use_ragas: bool = False
     eval_use_deepeval: bool = False
 
+    # Optional single-container static SPA serving (e.g. Railway / single-service deploys)
+    serve_frontend_dir: str | None = None
+
     @field_validator("chunk_overlap_chars")
     @classmethod
     def validate_overlap(cls, overlap: int, info) -> int:
