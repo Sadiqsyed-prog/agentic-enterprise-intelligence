@@ -31,7 +31,7 @@ A full-stack enterprise knowledge and analytics platform where authorized users 
 
 ![ApexCloud Intelligence Cursor-Driven Demo Walkthrough](./_reference/docs/media/apexcloud_demo.gif)
 
-*40.5-second Screen-Studio / NOCA-style cursor-driven walkthrough (**1080p 60 fps** MP4 · **12 fps** inline README preview GIF) with smooth Bezier pointer glides, click ripples, smart auto-zoom, synced click foley, and real UI state transitions.*
+*38-second Screen-Studio / NOCA-style cursor-driven walkthrough captured live from production (**1080p 60 fps** MP4 · **12 fps** inline README preview GIF) in single-theme `Porcelain Cobalt` with smooth Bezier pointer glides, click ripples, smart auto-zoom, and synced click foley.*
 
 **[Watch Full 1080p Demo Video (MP4 with Audio)](./_reference/docs/media/apexcloud_demo.mp4)** · **[Open Interactive Hyperframes Motion Deck](./_reference/docs/media/demo_hyperframes.html)**
 
