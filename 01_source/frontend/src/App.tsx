@@ -14,12 +14,10 @@ import {
 } from "lucide-react";
 import { api } from "./lib/api";
 import { AppRoute, RouterProvider, useRouter } from "./lib/router";
-import { ThemeProvider } from "./lib/theme";
 import type { HealthStatus, TokenResponse, User } from "./types/api";
 import { AuthView } from "./components/AuthView";
 import { CommandPalette } from "./components/CommandPalette";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { ThemeSelector } from "./components/ThemeSelector";
 
 const ChatWorkspace = lazy(() =>
   import("./components/ChatWorkspace").then((m) => ({ default: m.ChatWorkspace }))
@@ -326,8 +324,6 @@ function AppShell() {
           </h1>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeSelector />
-
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -424,11 +420,9 @@ function AppShell() {
 export function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider>
-        <RouterProvider>
-          <AppShell />
-        </RouterProvider>
-      </ThemeProvider>
+      <RouterProvider>
+        <AppShell />
+      </RouterProvider>
     </ErrorBoundary>
   );
 }

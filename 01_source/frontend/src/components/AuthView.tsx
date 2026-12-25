@@ -2,7 +2,6 @@ import { FormEvent, useState } from "react";
 import { Check, ArrowRight } from "lucide-react";
 import { api, ApiError } from "../lib/api";
 import type { TokenResponse } from "../types/api";
-import { ThemeSelector } from "./ThemeSelector";
 
 interface AuthViewProps {
   onAuthenticated: (auth: TokenResponse) => void;
@@ -122,10 +121,6 @@ export function AuthView({ onAuthenticated }: AuthViewProps) {
       {/* Right Tactile Sign-In Form */}
       <section className="lg:w-5/12 p-8 lg:p-14 flex items-center justify-center bg-canvas text-ink">
         <div className="w-full max-w-md space-y-4">
-          <div className="flex justify-end">
-            <ThemeSelector compact />
-          </div>
-
           <div className="surface-card rounded-2xl p-7">
             <div className="mb-5">
               <h2 className="font-display text-xl font-bold tracking-tight text-ink">

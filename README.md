@@ -37,22 +37,18 @@ A full-stack enterprise knowledge and analytics platform where authorized users 
 
 </div>
 
-| Executive Overview (`Porcelain Cobalt`) | Executive Overview (`Titanium Dark`) |
+| Executive Overview | Multi-Year BI Dashboard (`6Y`) |
 | :---: | :---: |
-| ![Overview Porcelain Cobalt](./_reference/docs/media/02_overview_cobalt.png) | ![Overview Titanium Dark](./_reference/docs/media/04_overview_obsidian.png) |
-| **Multi-Year BI Dashboard (`6Y` · `Mineral Sage`)** | **Ask AI + Verified Cross-Check Panel** |
-| ![Dashboard Mineral Sage](./_reference/docs/media/10_dashboard_sage.png) | ![Ask AI Grounded](./_reference/docs/media/07_ask_ai_grounded.png) |
-| **Document Vault & Chunk Provenance** | **Governance & Security Audit Ledger** |
-| ![Document Vault](./_reference/docs/media/06_documents.png) | ![Governance Audit](./_reference/docs/media/09_governance_audit.png) |
+| ![Overview](./_reference/docs/media/02_overview_cobalt.png) | ![Dashboard](./_reference/docs/media/05_dashboard_analytics.png) |
+| **Ask AI + Verified Cross-Check Panel** | **Document Vault & Chunk Provenance** |
+| ![Ask AI Grounded](./_reference/docs/media/07_ask_ai_grounded.png) | ![Document Vault](./_reference/docs/media/06_documents.png) |
+| **Governance & Security Audit Ledger** | **System Runtime & `14/14` Checks** |
+| ![Governance Audit](./_reference/docs/media/09_governance_audit.png) | ![System Eval](./_reference/docs/media/08_system_eval.png) |
 
 <details>
-<summary><b>View more screenshots (Sign-In, Theme Selector, BI Porcelain Cobalt, System Checks)</b></summary>
+<summary><b>View sign-in screen</b></summary>
 
-| Sign-In (`Porcelain Cobalt`) | Live Theme Selector (5 Glass + Neumorphic Themes) |
-| :---: | :---: |
-| ![Sign In](./_reference/docs/media/01_login.png) | ![Theme Selector](./_reference/docs/media/03_theme_selector.png) |
-| **Dashboard (`Porcelain Cobalt`)** | **System Runtime & `14/14` Checks** |
-| ![Dashboard Cobalt](./_reference/docs/media/05_dashboard_analytics.png) | ![System Eval](./_reference/docs/media/08_system_eval.png) |
+![Sign In](./_reference/docs/media/01_login.png)
 
 </details>
 
@@ -103,7 +99,7 @@ This platform solves that by keeping **every retrieval, SQL gate, citation check
 - **Least-Privilege Safe NL-to-SQL**: `sqlglot` AST gate allowing single `SELECT` statements only against 5 allowlisted analytics tables, blocking comments, multi-statements, `SELECT *`, and dangerous functions, enforcing `LIMIT <= 100`, `3000 ms` timeout, and executing on read-only DB connections (`aei_readonly` role / SQLite `mode=ro`).
 - **Multi-Provider LLM & Local Ollama Support**: Swap seamlessly between `deterministic_offline`, Google `gemini`, `openai_compatible` (Groq, OpenRouter, vLLM, LM Studio, OpenAI), and local `local_ollama` (`qwen3.5:4b` default for 6 GB VRAM hardware).
 - **Enterprise Auth, RBAC & Audit Trail**: Argon2id hashing (`pwdlib[argon2]`), JWT auth (`PyJWT`), 3-tier RBAC (`viewer`, `analyst`, `admin`), sliding-window rate limiting, strict upload validation (extension allowlist, magic bytes/encoding, max size, UUID-prefixed non-public storage, SHA-256 checksums), and security audit logging (`audit_logs`).
-- **Tactile Multi-Page BI Workspace**: React 19 + TypeScript + Recharts dashboard with Glassmorphism + Neumorphism styling, 5 live selectable color themes, command palette (`⌘K`), cross-check citation inspector, and downloadable **PDF / CSV** report exports.
+- **Tactile Multi-Page BI Workspace**: React 19 + TypeScript + Recharts dashboard with Glassmorphism + Neumorphism styling (`Porcelain Cobalt`), command palette (`⌘K`), cross-check citation inspector, and downloadable **PDF / CSV** report exports.
 - **Executable Evaluation Harness**: Built-in 14-case benchmark (`02_tests/evaluation/run_eval.py`) measuring Recall@K, Precision@K, MRR, Citation Grounding, Zero-Fabrication, SQL Policy Accuracy, and latency—plus optional `ragas`/`deepeval` hooks.
 
 ---
@@ -276,8 +272,7 @@ flowchart TD
 | `/quality` | **System** | Runtime health, active DB/model readout, local Ollama probe, Admin LLM provider switch, one-click benchmark runner |
 | `/governance` | **Governance** *(Admin)* | User role management (`viewer`/`analyst`/`admin`) and filterable security audit trail |
 
-- **Glassmorphism + Tactile Neumorphism** design system with ambient backdrop refraction, translucent specular card rims, carved inset inputs/wells, and raised tactile tabs.
-- **5 Live Color Themes** selectable from the header palette switcher: **Porcelain Cobalt** *(default)*, **Titanium Dark**, **Mineral Sage**, **Limestone Clay**, and **Platinum Indigo**.
+- **Glassmorphism + Tactile Neumorphism** design system (`Porcelain Cobalt`) with ambient backdrop refraction, translucent specular card rims, carved inset inputs/wells, and raised tactile tabs.
 - **Keyboard Quick Jump**: Press `⌘K` / `Ctrl+K` to jump across workspace pages, threads, and indexed documents.
 
 ---
@@ -384,7 +379,7 @@ Agentic_enterprise_intelligence/
 │   │   ├── pyproject.toml           # Dependencies, extras ([dev],[gpu],[eval]), ruff/mypy/pytest
 │   │   └── requirements.txt
 │   ├── frontend/                    # React 19 + TypeScript + Vite + Tailwind + Recharts UI
-│   │   └── src/components/          # Multi-page views, Cross-Check Panel, ThemeSelector, Charts
+│   │   └── src/components/          # Multi-page views, Cross-Check Panel, Charts
 │   └── migrations/                  # Alembic migrations & PostgreSQL pgvector/RO role SQL init
 ├── 02_tests/                        # Stage 2: Automated tests & benchmark harness
 │   ├── backend/                     # 5 Pytest modules (28 unit/integration tests)
@@ -488,7 +483,7 @@ Created automatically on startup when `SEED_DEMO_DATA=true` (default in `.env.ex
 - [x] Hybrid vector + BM25 + RRF retrieval with multi-format provenance (`PDF`, `DOCX`, `TXT`, `MD`, `CSV`, `XLSX`)
 - [x] Explicit LangGraph multi-step orchestration with inspectable execution trace & citation validator
 - [x] AST-gated read-only NL-to-SQL engine & PDF/CSV report exports
-- [x] Multi-page React 19 BI dashboard with Glass + Neumorphic theming (5 live palettes)
+- [x] Multi-page React 19 BI dashboard with Glass + Neumorphic `Porcelain Cobalt` design system
 - [x] Single-container Railway Dockerfile + `railway.toml` + persistent volume support
 - [ ] Optional live PostgreSQL + `pgvector` deployment template & automated `.github/workflows/ci.yml` activation
 - [ ] Live third-party SaaS/ERP connectors replacing synthetic demo datasets

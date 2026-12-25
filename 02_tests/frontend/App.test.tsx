@@ -508,11 +508,5 @@ describe("ApexCloud Enterprise Intelligence Dashboard", () => {
     await user.click(screen.getByRole("button", { name: /Open quick jump palette/i }));
     expect(screen.getByRole("dialog", { name: /Quick navigation command palette/i })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Close quick jump/i }));
-
-    // Open visual color theme picker and switch to Titanium Dark
-    await user.click(screen.getByRole("button", { name: /Choose color theme/i }));
-    expect(screen.getByRole("dialog", { name: /Visual color theme selector/i })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /Titanium Dark/i }));
-    expect(document.documentElement.getAttribute("data-theme")).toBe("obsidian");
   });
 });
