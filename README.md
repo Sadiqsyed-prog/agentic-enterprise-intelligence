@@ -63,8 +63,7 @@ A full-stack enterprise knowledge and analytics platform where authorized users 
 - [System Architecture](#-system-architecture)
 - [Core Engineering Pipelines](#-core-engineering-pipelines)
   - [Document Ingestion & Hybrid RAG](#1-document-ingestion--hybrid-rag-pipeline)
-  - [LangGraph Multi-Step State Machine](#2-langgraph-multi-step-agent-workflow)
-  - [Safe NL-to-SQL Defense-in-Depth Gate](#3-safe-nl-to-sql-guardrail-pipeline)
+  - [LangGraph Agent & Safe NL-to-SQL Gate](#2-langgraph-multi-step-agent-workflow--safe-nl-to-sql-gate)
 - [Tech Stack](#-tech-stack)
 - [Frontend Workspace & Design System](#-frontend-workspace--design-system)
 - [Quick Start](#-quick-start)
@@ -106,62 +105,13 @@ This platform solves that by keeping **every retrieval, SQL gate, citation check
 
 ## System Architecture
 
-```mermaid
-flowchart TB
-    subgraph Client["React 19 + TypeScript Dashboard (01_source/frontend)"]
-        UI_Auth["Sign-In & Role Context (/login)"]
-        UI_Overview["Executive Overview (/overview)"]
-        UI_Dash["Dashboard: KPIs, SQL Explorer, Data Sources (/analytics)"]
-        UI_Docs["Document Manager & Chunk Preview (/knowledge)"]
-        UI_Chat["Ask AI Workspace + Trace & Citation Drawer (/intelligence)"]
-        UI_Eval["System Runtime & Quality Checks (/quality)"]
-        UI_Gov["Admin Governance & Audit Ledger (/governance)"]
-    end
+<div align="center">
 
-    subgraph API["FastAPI Modular Backend (01_source/backend)"]
-        Gateway["REST API v1 · JWT Auth · RBAC · Rate Limiter · CORS"]
-        Ingest["Ingestion Service\nPDF / DOCX / TXT / MD / CSV / XLSX"]
-        Hybrid["Hybrid Retrieval Engine\nVector Cosine + BM25 + RRF + Reranker"]
-        Orchestrator["LangGraph StateGraph Orchestrator"]
-        SafeSQL["NL-to-SQL + sqlglot AST Policy Gate"]
-        Reports["Report Exporter (ReportLab PDF / CSV)"]
-        Eval["Evaluation Harness (14-case Benchmark)"]
-        Audit["Audit Trail Service"]
-    end
+![ApexCloud Intelligence System Architecture](./_reference/docs/media/arch_system.png)
 
-    subgraph Storage["Data & File Persistence"]
-        AppDB[("Primary App DB\nPostgreSQL 16 + pgvector\n(or SQLite local fallback)")]
-        ReadOnlyDB[("Read-Only Analytics DB\naei_readonly role / mode=ro URI")]
-        FileStore["Validated Upload Store\n(UUID-prefixed, non-public)"]
-    end
+*Layered architecture isolating the React 19 client, FastAPI deterministic guardrails, LangGraph agent orchestrator, read-only analytics DB, and configurable LLM/embedding providers.*
 
-    subgraph Providers["Configurable Model Providers"]
-        LLM["LLM Abstraction\ndeterministic_offline | gemini | openai_compatible | local_ollama"]
-        Embed["Embedding Abstraction\nlocal_hash (384-d) | BGE-small | API"]
-    end
-
-    Client -->|HTTPS JSON + Bearer JWT| Gateway
-    Gateway --> Ingest
-    Gateway --> Orchestrator
-    Gateway --> SafeSQL
-    Gateway --> Reports
-    Gateway --> Eval
-    Gateway --> Audit
-
-    Ingest --> Embed
-    Ingest --> FileStore
-    Ingest --> AppDB
-
-    Orchestrator --> Hybrid
-    Orchestrator --> SafeSQL
-    Orchestrator --> LLM
-
-    Hybrid --> Embed
-    Hybrid --> AppDB
-
-    SafeSQL -->|SELECT-only · Allowlisted · Timeout| ReadOnlyDB
-    Audit --> AppDB
-```
+</div>
 
 ---
 
@@ -169,42 +119,11 @@ flowchart TB
 
 ### 1. Document Ingestion & Hybrid RAG Pipeline
 
-```mermaid
-flowchart LR
-    Upload["1. Upload File\n(PDF/DOCX/TXT/MD/CSV/XLSX)"] --> Validate["2. Validate Extension,\nMagic Bytes & Size <= 15 MB"]
-    Validate --> Store["3. UUID-Prefixed Store\n+ SHA-256 Checksum"]
-    Store --> Parse["4. Provenance Extraction\n(Page / Section / Sheet / Rows)"]
-    Parse --> Chunk["5. Metadata-Aware Chunking\n(750 chars, 120 overlap)"]
-    Chunk --> Embed["6. 384-d Embeddings\nPersist to document_chunks"]
+![Ingestion and Hybrid Retrieval Pipeline](./_reference/docs/media/arch_pipelines.png)
 
-    Query["User Query + Mode"] --> Vector["Vector Search\n(Cosine Similarity)"]
-    Query --> BM25["BM25 Lexical Search\n(rank-bm25)"]
-    Vector --> RRF["Reciprocal Rank Fusion (RRF)\n0.55 Vector · 0.45 BM25"]
-    BM25 --> RRF
-    RRF --> Rerank["Optional Reranker\n(lexical_cross / cross_encoder)"]
-    Rerank --> Cited["Provenance-Tagged\nEvidence [C1..Ck]"]
-```
+### 2. LangGraph Multi-Step Agent Workflow & Safe NL-to-SQL Gate
 
-### 2. LangGraph Multi-Step Agent Workflow
-
-```mermaid
-stateDiagram-v2
-    [*] --> intent_planner
-    intent_planner --> refused_end: Unsafe / Policy Violation
-    intent_planner --> doc_retriever: mode = doc_qa or hybrid
-    intent_planner --> analytics_sql_agent: mode = analytics_sql
-
-    doc_retriever --> analytics_sql_agent: mode = hybrid
-    doc_retriever --> answer_synthesizer: mode = doc_qa
-
-    analytics_sql_agent --> answer_synthesizer: SQL executed or gracefully refused
-
-    answer_synthesizer --> citation_validator: Draft structured answer
-    citation_validator --> report_formatter: Verified citations + grounding_status
-    report_formatter --> [*]: Answer + Sources + SQL + Trace
-
-    refused_end --> [*]
-```
+![LangGraph Orchestration and Safe NL-to-SQL Gate](./_reference/docs/media/arch_agent_sql.png)
 
 | Node | Type | Responsibility |
 | --- | --- | --- |
@@ -214,31 +133,6 @@ stateDiagram-v2
 | `answer_synthesizer` | Configurable LLM provider | Outputs separated **Retrieved Evidence**, **Analytical Inference**, and **Evidence Gaps**. |
 | `citation_validator` | Deterministic verifier | Strips unverified `[C*]` / `[SQL*]` markers; sets `grounding_status` (`grounded`, `partially_grounded`, `insufficient_evidence`, `refused`). |
 | `report_formatter` | Deterministic formatter | Attaches chart specs, downloadable export structure, and per-step `agent_trace` latencies. |
-
-### 3. Safe NL-to-SQL Guardrail Pipeline
-
-```mermaid
-flowchart TD
-    Q["Natural-Language Analytics Question"] --> Pre["1. Pre-Parse Safety Check\n(Reject DDL/DML, multi-statements, SQL comments)"]
-    Pre -->|Unsafe| Ref["Refuse + Log to audit_logs"]
-    Pre -->|Clean| Gen["2. Schema-Aware NL-to-SQL Translator"]
-    Gen --> Parse["3. sqlglot AST Parser"]
-    Parse -->|Parse error or >1 stmt| Ref
-    Parse --> Gate
-
-    subgraph Gate["4. Deterministic AST Policy Gate"]
-        P1["Root node is SELECT (or safe UNION of SELECTs)"]
-        P2["Tables strictly inside 5-table allowlist"]
-        P3["Columns strictly inside table allowlist"]
-        P4["No SELECT * wildcard (COUNT(*) allowed)"]
-        P5["No blocked functions (pg_sleep, lo_import, dblink...)"]
-        P6["Mandatory LIMIT <= 100"]
-    end
-
-    Gate -->|Any failure| Ref
-    Gate -->|All pass| Exec["5. Least-Privilege Read-Only Execution\n(aei_readonly / SQLite mode=ro · 3000 ms timeout)"]
-    Exec --> Out["6. Bounded Rows + Chart Spec + SQL Citation"]
-```
 
 **Allowlisted Analytics Tables:** `departments`, `products`, `customers`, `sales_orders`, `support_tickets`.  
 **Explicitly Denied:** Operational tables (`users`, `audit_logs`, `documents`, `document_chunks`, `chat_sessions`, `chat_messages`, `alembic_version`) and system catalogs (`pg_catalog`, `information_schema`, `sqlite_master`, `sqlite_schema`, etc.).
