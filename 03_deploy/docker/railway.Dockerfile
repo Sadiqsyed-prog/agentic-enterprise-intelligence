@@ -30,4 +30,4 @@ RUN mkdir -p /data/uploads
 WORKDIR /app/01_source/backend
 EXPOSE 8000
 
-CMD ["sh", "-c", "alembic -c ../migrations/alembic.ini upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "(cd ../migrations && alembic upgrade head) && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
