@@ -85,6 +85,22 @@ export interface TraceStep {
   summary: string;
 }
 
+export interface TokenUsage {
+  prompt_tokens: number;
+  system_query_tokens: number;
+  context_tokens_raw: number;
+  context_tokens_sent: number;
+  completion_tokens: number;
+  total_tokens: number;
+  tokens_saved: number;
+  savings_pct: number;
+  budget_limit: number;
+  chunks_raw: number;
+  chunks_kept: number;
+  source: "provider_exact" | "estimated_provider" | "estimated_offline" | "policy_guardrail" | string;
+  tokenizer: string;
+}
+
 export interface ChartSpec {
   chart_type: string;
   title: string;
@@ -122,6 +138,7 @@ export interface ChatQueryResponse {
   citations: CitationItem[];
   agent_trace: TraceStep[];
   sql_result?: SqlResultPayload | null;
+  token_usage?: TokenUsage | null;
   llm_provider: string;
   llm_model: string;
   latency_ms: number;
@@ -143,6 +160,7 @@ export interface ChatMessageRecord {
   citations_json: CitationItem[];
   agent_trace_json: TraceStep[];
   sql_result_json: SqlResultPayload | null;
+  token_usage_json?: TokenUsage | null;
   latency_ms: number | null;
   created_at: string;
 }

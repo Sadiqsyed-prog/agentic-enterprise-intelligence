@@ -30,6 +30,22 @@ class TraceStepOut(BaseModel):
     summary: str
 
 
+class TokenUsageOut(BaseModel):
+    prompt_tokens: int
+    system_query_tokens: int = 0
+    context_tokens_raw: int
+    context_tokens_sent: int
+    completion_tokens: int
+    total_tokens: int
+    tokens_saved: int = 0
+    savings_pct: float = 0.0
+    budget_limit: int = 1800
+    chunks_raw: int = 0
+    chunks_kept: int = 0
+    source: str
+    tokenizer: str
+
+
 class ChatQueryRequest(BaseModel):
     question: str = Field(min_length=2, max_length=3000)
     session_id: str | None = None
@@ -50,6 +66,7 @@ class ChatQueryResponse(BaseModel):
     citations: list[CitationOut]
     agent_trace: list[TraceStepOut]
     sql_result: dict[str, Any] | None = None
+    token_usage: TokenUsageOut | None = None
     llm_provider: str
     llm_model: str
     latency_ms: float
@@ -66,6 +83,7 @@ class ChatMessageOut(BaseModel):
     citations_json: list[dict[str, Any]]
     agent_trace_json: list[dict[str, Any]]
     sql_result_json: dict[str, Any] | None
+    token_usage_json: dict[str, Any] | None = None
     latency_ms: float | None
     created_at: datetime
 

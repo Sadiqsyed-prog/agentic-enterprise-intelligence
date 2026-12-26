@@ -133,6 +133,7 @@ class AgentState(TypedDict, total=False):
     grounding_status: str
     llm_provider: str
     llm_model: str
+    token_usage: dict[str, Any] | None
     trace: list[dict[str, Any]]
 
 
@@ -461,13 +462,25 @@ def run_enterprise_agent_graph(
             citations=state.get("citations") or [],
             sql_result=state.get("sql_result"),
         )
+        usage = result.token_usage or {}
+        usage_note = (
+            f" | {usage.get('total_tokens', 0)} tok"
+            + (
+                f" (saved {usage.get('savings_pct', 0)}% ctx)"
+                if usage.get("tokens_saved", 0) > 0
+                else ""
+            )
+            if usage
+            else ""
+        )
         trace.append(
             {
                 "node": "answer_synthesizer",
                 "status": "completed",
                 "duration_ms": round((time.perf_counter() - t0) * 1000, 2),
                 "summary": (
-                    f"Synthesized structured response via {result.provider} ({result.model})."
+                    f"Synthesized structured response via {result.provider} "
+                    f"({result.model}){usage_note}."
                 ),
             }
         )
@@ -475,6 +488,7 @@ def run_enterprise_agent_graph(
             "draft_answer": result.text,
             "llm_provider": result.provider,
             "llm_model": result.model,
+            "token_usage": result.token_usage,
             "trace": trace,
         }
 
@@ -537,6 +551,21 @@ def run_enterprise_agent_graph(
             "citations": [],
             "llm_provider": "policy_guardrail",
             "llm_model": "deterministic-ast-policy-v1",
+            "token_usage": {
+                "prompt_tokens": 0,
+                "system_query_tokens": 0,
+                "context_tokens_raw": 0,
+                "context_tokens_sent": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0,
+                "tokens_saved": 0,
+                "savings_pct": 0.0,
+                "budget_limit": 1800,
+                "chunks_raw": 0,
+                "chunks_kept": 0,
+                "source": "policy_guardrail",
+                "tokenizer": "none",
+            },
             "trace": trace,
         }
 

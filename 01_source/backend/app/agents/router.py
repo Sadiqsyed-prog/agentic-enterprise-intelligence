@@ -14,6 +14,7 @@ from app.agents.schemas import (
     ChatSessionDetailOut,
     ChatSessionOut,
     CitationOut,
+    TokenUsageOut,
     TraceStepOut,
 )
 from app.auth.dependencies import get_current_user
@@ -79,6 +80,7 @@ def query_intelligence(
     citations = list(final_state.get("citations") or [])
     trace = list(final_state.get("trace") or [])
     sql_result = final_state.get("sql_result")
+    token_usage = final_state.get("token_usage")
     grounding = str(final_state.get("grounding_status") or "insufficient_evidence")
     answer = str(final_state.get("final_answer") or "")
     route_taken = str(final_state.get("route_mode") or payload.mode)
@@ -93,6 +95,7 @@ def query_intelligence(
         citations_json=citations,
         agent_trace_json=trace,
         sql_result_json=sql_result,
+        token_usage_json=token_usage,
         latency_ms=latency_ms,
     )
     session.updated_at = utc_now()
@@ -110,6 +113,7 @@ def query_intelligence(
         citations=[CitationOut(**c) for c in citations],
         agent_trace=[TraceStepOut(**t) for t in trace],
         sql_result=sql_result,
+        token_usage=TokenUsageOut(**token_usage) if token_usage else None,
         llm_provider=llm_provider,
         llm_model=llm_model,
         latency_ms=latency_ms,

@@ -62,6 +62,13 @@ async function request<T>(
         detail = payload.detail;
       } else if (Array.isArray(payload.detail) && payload.detail.length > 0) {
         detail = String((payload.detail[0] as { msg?: string }).msg ?? detail);
+      } else if (
+        payload.detail &&
+        typeof payload.detail === "object" &&
+        "message" in payload.detail &&
+        typeof (payload.detail as { message?: unknown }).message === "string"
+      ) {
+        detail = (payload.detail as { message: string }).message;
       }
     } catch {
       // keep default detail

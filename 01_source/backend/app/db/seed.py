@@ -26,12 +26,23 @@ logger = logging.getLogger(__name__)
 
 
 def ensure_app_tables() -> None:
-    """Ensure primary application tables exist (supports pgvector extension on PostgreSQL)."""
+    """Ensure primary application tables and additive columns exist."""
+    from sqlalchemy import inspect as sa_inspect
+
     engine = get_app_engine()
     if engine.dialect.name == "postgresql":
         with engine.begin() as conn:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.create_all(bind=engine)
+    inspector = sa_inspect(engine)
+    if "chat_messages" in inspector.get_table_names():
+        cols = {col["name"] for col in inspector.get_columns("chat_messages")}
+        if "token_usage_json" not in cols:
+            col_type = "JSON" if engine.dialect.name == "postgresql" else "TEXT"
+            with engine.begin() as conn:
+                conn.execute(
+                    text(f"ALTER TABLE chat_messages ADD COLUMN token_usage_json {col_type}")
+                )
 
 
 def seed_demo_users(db: Session) -> dict[str, User]:

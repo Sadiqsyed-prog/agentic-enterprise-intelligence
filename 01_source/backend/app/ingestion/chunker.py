@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.ingestion.parsers import ExtractedSegment
+from app.retrieval.tokens import estimate_tokens
 
 
 @dataclass
@@ -70,7 +71,7 @@ def chunk_segments(
     for segment in segments:
         pieces = _split_with_overlap(segment.text, chunk_size=chunk_size, overlap=overlap)
         for char_start, char_end, content in pieces:
-            token_count = len(content.split())
+            token_count = estimate_tokens(content)
             chunks.append(
                 ChunkPayload(
                     chunk_index=running_index,

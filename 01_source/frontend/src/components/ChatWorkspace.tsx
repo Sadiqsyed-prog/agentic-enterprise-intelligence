@@ -26,6 +26,7 @@ import type {
   GroundingStatus,
 } from "../types/api";
 import { MarkdownAnswer } from "./MarkdownAnswer";
+import { TokenUsageBar } from "./TokenUsageBar";
 import { InspectorTab, VerificationInspector } from "./VerificationInspector";
 
 interface ChatWorkspaceProps {
@@ -152,6 +153,14 @@ export function ChatWorkspace({
   const turns = useMemo(() => groupIntoTurns(messages), [messages]);
   const safeTurnIdx = Math.min(activeTurnIdx, Math.max(0, turns.length - 1));
   const focusedAssistantMsg = turns[safeTurnIdx]?.assistantMsg;
+  const sessionTotalTokens = useMemo(
+    () =>
+      messages.reduce(
+        (sum, m) => sum + (m.token_usage_json?.total_tokens ?? 0),
+        0
+      ),
+    [messages]
+  );
   const showInspector = inspectorOpen && (turns.length > 0 || sending);
 
   const refreshSessions = useCallback(async () => {
@@ -750,6 +759,13 @@ export function ChatWorkspace({
                             </button>
                           </div>
                         </div>
+
+                        {msg.token_usage_json && (
+                          <TokenUsageBar
+                            usage={msg.token_usage_json}
+                            sessionTotalTokens={sessionTotalTokens}
+                          />
+                        )}
 
                         <MarkdownAnswer
                           content={msg.content}

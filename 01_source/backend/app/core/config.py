@@ -83,9 +83,18 @@ class Settings(BaseSettings):
     # Storage & Ingestion
     upload_storage_dir: str = "./storage/uploads"
     max_upload_size_mb: int = Field(default=15, ge=1, le=100)
-    allowed_upload_extensions: str = ".pdf,.docx,.txt,.md,.csv,.xlsx"
+    allowed_upload_extensions: str = (
+        ".pdf,.docx,.txt,.md,.csv,.xlsx,.eml,.png,.jpg,.jpeg,.webp"
+    )
     chunk_size_chars: int = Field(default=750, ge=200, le=4000)
     chunk_overlap_chars: int = Field(default=120, ge=0, le=1000)
+    max_image_pixels: int = Field(default=25_000_000, ge=100_000, le=100_000_000)
+
+    # Privacy-first Opt-In Visual/OCR Extraction (uses single GEMINI_API_KEY when enabled)
+    vision_provider: Literal["disabled", "gemini"] = "disabled"
+    vision_model: str | None = None
+    allow_external_vision_egress: bool = False
+    vision_max_pages_per_doc: int = Field(default=10, ge=1, le=50)
 
     # LLM Provider Abstraction
     llm_provider: Literal[
@@ -119,6 +128,9 @@ class Settings(BaseSettings):
     hybrid_bm25_weight: float = Field(default=0.45, ge=0.0, le=1.0)
     hybrid_rrf_k: int = Field(default=60, ge=1, le=200)
     retrieval_top_k: int = Field(default=6, ge=1, le=20)
+    rag_max_context_tokens: int = Field(default=1800, ge=256, le=32000)
+    rag_compress_context: bool = True
+    rag_min_score_ratio: float = Field(default=0.58, ge=0.0, le=0.95)
 
     # Optional Evaluation Frameworks
     eval_use_ragas: bool = False

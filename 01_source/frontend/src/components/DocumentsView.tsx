@@ -167,7 +167,7 @@ export function DocumentsView({ token, userRole, userId, initialDocId }: Documen
             <div>
               <h2 className="font-display text-sm font-bold text-ink">Upload Documents</h2>
               <p className="text-xs text-ink-muted mt-0.5">
-                {`${docs.length} files (${sheetCount} spreadsheets, ${totalChunks} sections) · Supports PDF, Word, Excel, CSV & Markdown`}
+                {`${docs.length} files (${sheetCount} spreadsheets, ${totalChunks} sections) · Supports PDF, Word, Excel, CSV, Email (.eml), Markdown & Images`}
               </p>
             </div>
           </div>
@@ -178,7 +178,7 @@ export function DocumentsView({ token, userRole, userId, initialDocId }: Documen
               {uploading ? "Uploading..." : "Upload File"}
               <input
                 type="file"
-                accept=".pdf,.docx,.txt,.md,.csv,.xlsx"
+                accept=".pdf,.docx,.txt,.md,.csv,.xlsx,.eml,.png,.jpg,.jpeg,.webp"
                 disabled={uploading}
                 onChange={handleFileChange}
                 className="sr-only"
@@ -286,10 +286,26 @@ export function DocumentsView({ token, userRole, userId, initialDocId }: Documen
                           {doc.filename}
                         </span>
                       </div>
-                      <div className="mt-1 pl-6 text-[11px] text-ink-faint font-mono tabular-nums flex gap-3">
+                      <div className="mt-1 pl-6 text-[11px] text-ink-faint font-mono tabular-nums flex flex-wrap items-center gap-x-2.5 gap-y-1">
                         <span className="uppercase">{doc.file_ext.replace(".", "")}</span>
                         <span>{(doc.file_size_bytes / 1024).toFixed(1)} KB</span>
                         <span>{doc.chunk_count} sections</span>
+                        {typeof doc.metadata_json?.chunk_tokens_total === "number" &&
+                          doc.metadata_json.chunk_tokens_total > 0 && (
+                            <span>~{doc.metadata_json.chunk_tokens_total} tok</span>
+                          )}
+                        {Array.isArray(doc.metadata_json?.scanned_pages_detected) &&
+                          doc.metadata_json.scanned_pages_detected.length > 0 &&
+                          doc.metadata_json?.vision_status !== "completed" && (
+                            <span className="px-1.5 py-0.5 rounded-full status-warn border text-[9.5px] font-semibold">
+                              Scanned pp. {(doc.metadata_json.scanned_pages_detected as number[]).join(",")}
+                            </span>
+                          )}
+                        {doc.metadata_json?.vision_status === "completed" && (
+                          <span className="px-1.5 py-0.5 rounded-full status-ok border text-[9.5px] font-semibold">
+                            Vision ({String(doc.metadata_json?.ingest_tokens_total ?? 0)} tok)
+                          </span>
+                        )}
                       </div>
                     </button>
 
@@ -344,8 +360,23 @@ export function DocumentsView({ token, userRole, userId, initialDocId }: Documen
             </div>
           ) : (
             <div className="mt-3.5 space-y-3">
-              <div className="text-xs text-ink-muted">
-                {selectedDoc.filename} · {filteredChunks.length} of {chunks.length} section(s)
+              <div className="text-xs text-ink-muted flex flex-wrap items-center gap-2">
+                <span>
+                  {selectedDoc.filename} · {filteredChunks.length} of {chunks.length} section(s)
+                </span>
+                {typeof selectedDoc.metadata_json?.ingest_tokens_total === "number" &&
+                  selectedDoc.metadata_json.ingest_tokens_total > 0 && (
+                    <span className="px-2 py-0.5 rounded-full status-ok border font-mono text-[10px]">
+                      Ingest Vision: {selectedDoc.metadata_json.ingest_tokens_total} tok
+                    </span>
+                  )}
+                {Array.isArray(selectedDoc.metadata_json?.visual_pages_detected) &&
+                  selectedDoc.metadata_json.visual_pages_detected.length > 0 &&
+                  selectedDoc.metadata_json?.vision_status !== "completed" && (
+                    <span className="px-2 py-0.5 rounded-full status-warn border font-mono text-[10px]">
+                      Visual pp. {(selectedDoc.metadata_json.visual_pages_detected as number[]).join(", ")} (Vision {String(selectedDoc.metadata_json?.vision_status ?? "disabled")})
+                    </span>
+                  )}
               </div>
               {filteredChunks.map((c) => (
                 <div

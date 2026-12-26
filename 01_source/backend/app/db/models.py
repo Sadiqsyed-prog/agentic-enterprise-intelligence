@@ -155,6 +155,7 @@ class ChatMessage(Base):
         JSON, default=list, nullable=False
     )
     sql_result_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    token_usage_json: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     latency_ms: Mapped[float | None] = mapped_column(Float, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utc_now, nullable=False
