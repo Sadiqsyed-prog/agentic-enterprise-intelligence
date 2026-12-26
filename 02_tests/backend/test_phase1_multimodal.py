@@ -151,3 +151,11 @@ def test_image_upload_returns_structured_422_when_vision_disabled(
     monkeypatch.delenv("ALLOWED_UPLOAD_EXTENSIONS", raising=False)
     monkeypatch.delenv("VISION_PROVIDER", raising=False)
     get_settings.cache_clear()
+
+
+def test_auto_route_sends_fiscal_refund_narrative_to_hybrid() -> None:
+    from app.agents.graph import _classify_auto_route
+
+    q = "Which FY2025 order was refunded in Q3 and what was total FY2025 completed net revenue?"
+    assert _classify_auto_route(q) == "hybrid"
+    assert _classify_auto_route("Show completed net revenue by region") == "analytics_sql"

@@ -50,6 +50,15 @@ _DOC_INTENT_TERMS = {
     "excel",
     "csv",
     "uploaded",
+    "refunded",
+    "refund",
+    "reason",
+    "why",
+    "annual review",
+    "fy20",
+    "document",
+    "pdf",
+    "report",
 }
 
 _SQL_INTENT_TERMS = {
